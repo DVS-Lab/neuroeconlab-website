@@ -27,13 +27,19 @@ const { title = "Neuroeconomics Lab | Temple University" } = Astro.props;
 
           <nav>
             <ul class="nav-links">
-              <li><a href="/">Home</a></li>
-              <li><a href="/research/">Research</a></li>
-              <li><a href="/publications/">Publications</a></li>
-              <li><a href="/people/">People</a></li>
-              <li><a href="/join-us/">Join Us</a></li>
-              <li><a href="/participate/">Participate</a></li>
-              <li><a href="/news/">News</a></li>
+                <a href={import.meta.env.BASE_URL}>Home</a>
+
+                <a href={`${import.meta.env.BASE_URL}research/`}>Research</a>
+
+                <a href={`${import.meta.env.BASE_URL}publications/`}>Publications</a>
+
+                <a href={`${import.meta.env.BASE_URL}people/`}>People</a>
+
+                <a href={`${import.meta.env.BASE_URL}join-us/`}>Join Us</a>
+
+                <a href={`${import.meta.env.BASE_URL}participate/`}>Participate</a>
+
+                <a href={`${import.meta.env.BASE_URL}news/`}>News</a>
             </ul>
           </nav>
         </div>

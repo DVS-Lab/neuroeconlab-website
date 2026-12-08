@@ -1,0 +1,53 @@
+
+---
+const { name, role, bio, image, email } = Astro.props;
+---
+
+<div class="member-card">
+  <img src={image} alt={`Photo of ${name}`} class="member-image" />
+
+  <div class="member-info">
+    <h3>{name}</h3>
+    <p class="member-role">{role}</p>
+    <p>{bio}</p>
+
+    {email && (
+      <a href={`mailto:${email}`}>Email</a>
+    )}
+  </div>
+</div>
+
+<style>
+  .member-card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .member-image {
+    width: 140px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .member-info h3 {
+    margin: 0 0 0.35rem;
+  }
+
+  .member-role {
+    font-weight: 600;
+    color: #555;
+  }
+
+  .member-info p {
+    line-height: 1.6;
+  }
+
+  .member-info a {
+    color: #8b0000;
+    text-decoration: none;
+  }
+</style>

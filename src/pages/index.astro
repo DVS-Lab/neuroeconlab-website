@@ -15,8 +15,8 @@ import MainLayout from "../layouts/MainLayout.astro";
         processes underlying decision-making and reward processing.
       </p>
 
-      <a href="/neuroeconlab-website/research/" class="button">
-        Explore Our Research
+      <a href={`${import.meta.env.BASE_URL}research/`}>
+  		Explore Our Research
       </a>
     </div>
   </section>
@@ -54,8 +54,8 @@ import MainLayout from "../layouts/MainLayout.astro";
 
     <div class="research-image">
       <img
-        src="/images/neuroeconomics-logo.jpg"
-        alt="Neuroeconomics Lab research at Temple University"
+        src={`${import.meta.env.BASE_URL}images/neuroeconomics-logo.jpg`}
+  		alt="Neuroeconomics Lab logo"
       />
     </div>
   </div>
@@ -66,9 +66,15 @@ import MainLayout from "../layouts/MainLayout.astro";
     <h2>Explore the Lab</h2>
 
     <div class="home-links">
-      <a href="/neuroeconlab-website/people/">Meet Our Team</a>
-      <a href="/neuroeconlab-website/publications/">Our Publications</a>
-      <a href="/neuroeconlab-website/participate/">Participate in Research</a>
+      <a href={`${import.meta.env.BASE_URL}people/`}>Meet Our Team</a>
+
+	  <a href={`${import.meta.env.BASE_URL}publications/`}>
+  		Our Publications
+	</a>
+
+	<a href={`${import.meta.env.BASE_URL}participate/`}>
+  	Participate in Research
+	</a>
     </div>
   </section>
 </MainLayout>
