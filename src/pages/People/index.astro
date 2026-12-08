@@ -1,0 +1,382 @@
+
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import people from "../../data/people.js";
+
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<MainLayout title="People | Neuroeconomics Lab">
+
+  <section class="people-intro">
+    <div class="container">
+      <h1>Our People</h1>
+      <p>
+        Meet the researchers, students, and collaborators who make up
+        the Neuroeconomics Lab at Temple University.
+      </p>
+    </div>
+  </section>
+
+  <section class="container people-section">
+    <h2>Meet Our Team</h2>
+
+    <div class="people-grid">
+      {people.map((member) => (
+        <button
+          class="member-card"
+          type="button"
+          data-name={member.name}
+          data-position={member.position}
+          data-bio={member.bio}
+          data-interests={member.interests.join(" • ")}
+          data-outside={member.outsideLab}
+          data-email={member.email}
+          data-linkedin={member.linkedin}
+          aria-label={`View profile of ${member.name}`}
+        >
+          {member.image ? (
+            <img
+              src={`${basePath}${member.image}`}
+              alt={`Portrait of ${member.name}`}
+              class="member-photo"
+            />
+          ) : (
+            <div class="member-photo photo-placeholder">
+              Photo coming soon
+            </div>
+          )}
+
+          <div class="member-card-info">
+            <h3>{member.name}</h3>
+            <p>{member.position}</p>
+            <span>View Profile</span>
+          </div>
+        </button>
+        ))}
+  </div>
+</section>
+
+<dialog id="profile-dialog" class="profile-dialog">
+  <button
+    type="button"
+    class="close-profile"
+    aria-label="Close profile"
+  >
+    &times;
+  </button>
+
+  <div class="profile-content">
+    <h2 id="profile-name"></h2>
+    <p id="profile-position" class="profile-position"></p>
+
+    <div class="profile-details">
+      <h3>About</h3>
+      <p id="profile-bio"></p>
+
+      <h3>Research Interests</h3>
+      <p id="profile-interests"></p>
+
+      <h3>Outside the Lab</h3>
+      <p id="profile-outside"></p>
+    </div>
+
+    <div class="profile-contact">
+      <a id="profile-email">Email</a>
+      <a id="profile-linkedin" target="_blank" rel="noopener noreferrer">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</dialog>
+
+</MainLayout>
+
+<style>
+  .people-intro {
+    background: #f5f5f5;
+    padding: 3.5rem 0;
+    text-align: center;
+  }
+
+  .people-intro h1 {
+    color: #9D2235;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .people-intro p {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .people-section {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  .people-section h2 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .member-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .member-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .member-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeeeee;
+    color: #666666;
+  }
+
+  .member-card-info {
+    padding: 1.25rem;
+  }
+
+  .member-card-info h3 {
+    color: #9D2235;
+    font-size: 1.25rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .member-card-info p {
+    color: #555;
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+  }
+
+  .member-card-info span {
+    color: #9D2235;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .people-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .people-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .people-intro {
+      padding: 2.5rem 1rem;
+    }
+
+      /* Make profile cards behave like buttons */
+    .member-card {
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+
+    .member-card:focus-visible {
+      outline: 3px solid #9D2235;
+      outline-offset: 3px;
+}
+    /* Profile modal */
+    .profile-dialog {
+      position: fixed;
+      width: min(650px, calc(100% - 2rem));
+      max-height: 85vh;
+      overflow-y: auto;
+      border: none;
+      border-radius: 10px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .close-profile {
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .profile-content h2 {
+      color: #9D2235;
+      font-size: 1.8rem;
+      margin: 0 2rem 0.4rem 0;
+    }
+
+    .profile-position {
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+    }
+
+    .profile-details h3 {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.4rem;
+      color: #333;
+    }
+
+    .profile-details p {
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .profile-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .profile-contact a {
+      color: #9D2235;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .profile-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .profile-contact a[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .profile-dialog {
+        padding: 2rem 1.5rem;
+      }
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "#profile-dialog"
+  );
+
+  const closeButton = document.querySelector<HTMLButtonElement>(
+    ".close-profile"
+  );
+
+  const profileName = document.querySelector<HTMLElement>(
+    "#profile-name"
+  );
+
+  const profilePosition = document.querySelector<HTMLElement>(
+    "#profile-position"
+  );
+
+  const profileBio = document.querySelector<HTMLElement>(
+    "#profile-bio"
+  );
+
+  const profileInterests = document.querySelector<HTMLElement>(
+    "#profile-interests"
+  );
+
+  const profileOutside = document.querySelector<HTMLElement>(
+    "#profile-outside"
+  );
+
+  const profileEmail = document.querySelector<HTMLAnchorElement>(
+    "#profile-email"
+  );
+
+  const profileLinkedin = document.querySelector<HTMLAnchorElement>(
+    "#profile-linkedin"
+  );
+
+  const memberCards = document.querySelectorAll<HTMLButtonElement>(
+    ".member-card"
+  );
+
+  memberCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      if (!dialog) return;
+
+      if (profileName) {
+        profileName.textContent = card.dataset.name || "";
+      }
+
+      if (profilePosition) {
+        profilePosition.textContent = card.dataset.position || "";
+      }
+
+      if (profileBio) {
+        profileBio.textContent = card.dataset.bio || "";
+      }
+
+      if (profileInterests) {
+        profileInterests.textContent = card.dataset.interests || "";
+      }
+
+      if (profileOutside) {
+        profileOutside.textContent = card.dataset.outside || "";
+      }
+
+      if (profileEmail) {
+        const email = card.dataset.email || "";
+        profileEmail.href = email ? `mailto:${email}` : "";
+        profileEmail.hidden = !email;
+      }
+
+      if (profileLinkedin) {
+        const linkedin = card.dataset.linkedin || "";
+        profileLinkedin.href = linkedin;
+        profileLinkedin.hidden = !linkedin;
+      }
+
+      dialog.showModal();
+    });
+  });
+
+  closeButton?.addEventListener("click", () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>
