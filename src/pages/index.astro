@@ -1,0 +1,162 @@
+
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout title="Home | Neuroeconomics Lab">
+  <section class="hero">
+    <div class="container">
+      <h1>Neuroeconomics Lab</h1>
+      <h2>Temple University</h2>
+
+      <p>
+        Welcome to the Neuroeconomics Lab at Temple University.
+        Our research examines the neural, psychological, and social
+        processes underlying decision-making and reward processing.
+      </p>
+
+      <a href="/neuroeconlab-website/research/" class="button">
+        Explore Our Research
+      </a>
+    </div>
+  </section>
+
+  
+<section class="container section">
+  <h2>Our Research</h2>
+
+  <div class="research-content">
+    <div class="research-text">
+      <p>
+        How do we process and compare different types of rewards and experiences?
+      </p>
+
+      <p>
+        How do we trust other people and cooperate in group settings?
+      </p>
+
+      <p>
+        Why do these decisions go awry in some people but not others?
+      </p>
+
+      <p>
+        What intervention strategies can be developed for vulnerable populations?
+      </p>
+
+      <p>
+        Our laboratory investigates the neural mechanisms that underlie
+        responses to social and economic incentives and how those responses
+        influence our decisions. To understand the mechanistic links between
+        incentives and our behavior, we utilize an interdisciplinary approach,
+        incorporating perspectives from neuroscience, psychology, and economics.
+      </p>
+    </div>
+
+    <div class="research-image">
+      <img
+        src="/images/neuroeconomics-logo.jpg"
+        alt="Neuroeconomics Lab research at Temple University"
+      />
+    </div>
+  </div>
+
+  </section>
+
+  <section class="container section">
+    <h2>Explore the Lab</h2>
+
+    <div class="home-links">
+      <a href="/neuroeconlab-website/people/">Meet Our Team</a>
+      <a href="/neuroeconlab-website/publications/">Our Publications</a>
+      <a href="/neuroeconlab-website/participate/">Participate in Research</a>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .hero {
+    background: #f5f5f5;
+    padding: 5rem 0;
+    text-align: center;
+  }
+
+  .hero h1 {
+    color: #9D2235;
+    font-size: 2.8rem;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero p {
+    max-width: 750px;
+    margin: 1.5rem auto;
+  }
+
+  .home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .home-links a {
+    padding: 1rem;
+    background: #f5f5f5;
+    border-radius: 5px;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: 3rem 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+    }
+
+    .home-links {
+      flex-direction: column;
+    }
+  }
+
+
+.research-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.research-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.research-image {
+  flex: 1;
+  min-width: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.research-image img {
+  display: block;
+  width: 60.00%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+
+}
+
+@media (max-width: 768px) {
+  .research-content {
+    flex-direction: column;
+  }
+
+  .research-image {
+    width: 100%;
+  }
+}
+
+</style>

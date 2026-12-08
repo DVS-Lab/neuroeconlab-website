@@ -1,0 +1,54 @@
+
+---
+import "../styles/global.css";
+
+const { title = "Neuroeconomics Lab | Temple University" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Neuroeconomics Lab at Temple University"
+    />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="site-nav">
+          <a href="/" class="site-title">
+            Neuroeconomics Lab
+          </a>
+
+          <nav>
+            <ul class="nav-links">
+              <li><a href="/">Home</a></li>
+              <li><a href="/research/">Research</a></li>
+              <li><a href="/publications/">Publications</a></li>
+              <li><a href="/people/">People</a></li>
+              <li><a href="/join-us/">Join Us</a></li>
+              <li><a href="/participate/">Participate</a></li>
+              <li><a href="/news/">News</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Neuroeconomics Lab | Temple University</p>
+        <p>Philadelphia, Pennsylvania</p>
+      </div>
+    </footer>
+  </body>
+</html>
