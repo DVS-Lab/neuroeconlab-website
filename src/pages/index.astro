@@ -1,105 +1,147 @@
 
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <MainLayout title="Home | Neuroeconomics Lab">
-  <section class="hero">
-    <div class="container">
-      <h1>Neuroeconomics Lab</h1>
-      <h2>Temple University</h2>
 
-      <p>
-        Welcome to the Neuroeconomics Lab at Temple University.
-        Our research examines the neural, psychological, and social
-        processes underlying decision-making and reward processing.
-      </p>
+  <!-- HOMEPAGE HERO BACKGROUND -->
+  <section
+    class="home-hero"
+    style={`--hero-image: url('${basePath}images/mri-background.jpg')`}
+  >
+    <div class="hero-content">
+      <h1>Neuroeconomics Laboratory</h1> 
+      <p class="hero-university">Principal Investigator: David V. Smith, PhD</p>
 
-      <a href={`${import.meta.env.BASE_URL}research/`}>
-  		Explore Our Research
-      </a>
     </div>
   </section>
 
-  
-<section class="container section">
-  <h2>Our Research</h2>
 
-  <div class="research-content">
-    <div class="research-text">
-      <p>
-        How do we process and compare different types of rewards and experiences?
-      </p>
+  <!-- OUR RESEARCH SECTION -->
+  <section class="container section">
+    <h2>Our Research</h2>
 
-      <p>
-        How do we trust other people and cooperate in group settings?
-      </p>
+    <div class="research-content">
+      <div class="research-text">
+        <p>
+          How do we process and compare different types of rewards and experiences?
+        </p>
 
-      <p>
-        Why do these decisions go awry in some people but not others?
-      </p>
+        <p>
+          How do we trust other people and cooperate in group settings?
+        </p>
 
-      <p>
-        What intervention strategies can be developed for vulnerable populations?
-      </p>
+        <p>
+          Why do these decisions go awry in some people but not others?
+        </p>
 
-      <p>
-        Our laboratory investigates the neural mechanisms that underlie
-        responses to social and economic incentives and how those responses
-        influence our decisions. To understand the mechanistic links between
-        incentives and our behavior, we utilize an interdisciplinary approach,
-        incorporating perspectives from neuroscience, psychology, and economics.
-      </p>
+        <p>
+          What intervention strategies can be developed for vulnerable populations?
+        </p>
+
+        <p>
+          Our laboratory investigates the neural mechanisms that underlie
+          responses to social and economic incentives and how those responses
+          influence our decisions. To understand the mechanistic links between
+          incentives and our behavior, we utilize an interdisciplinary approach,
+          incorporating perspectives from neuroscience, psychology, and economics.
+        </p>
+      </div>
+
+      <div class="research-image">
+        <img
+          src={`${basePath}images/neuroeconomics-logo.jpg`}
+          alt="Neuroeconomics Lab logo"
+        />
+      </div>
     </div>
-
-    <div class="research-image">
-      <img
-        src={`${import.meta.env.BASE_URL}images/neuroeconomics-logo.jpg`}
-  		alt="Neuroeconomics Lab logo"
-      />
-    </div>
-  </div>
-
   </section>
 
+
+  <!-- EXPLORE THE LAB SECTION -->
   <section class="container section">
     <h2>Explore the Lab</h2>
 
     <div class="home-links">
-      <a href={`${import.meta.env.BASE_URL}/people/`}>Meet Our Team</a>
+      <a href={`${basePath}people/`}>Meet Our Team</a>
 
-	  <a href={`${import.meta.env.BASE_URL}/publications/`}>
-  		Our Publications
-	</a>
+      <a href={`${basePath}publications/`}>
+        Our Publications
+      </a>
 
-	<a href={`${import.meta.env.BASE_URL}/participate/`}>
-  	Participate in Research
-	</a>
+      <a href={`${basePath}participate/`}>
+        Participate in Research
+      </a>
     </div>
   </section>
+
 </MainLayout>
 
+
 <style>
-  .hero {
-    background: #f5f5f5;
-    padding: 5rem 0;
-    text-align: center;
-  }
+  /* HERO TEXT */
 
-  .hero h1 {
-    color: #9D2235;
-    font-size: 2.8rem;
-  }
-
-  .hero h2 {
-    font-size: 1.5rem;
-    font-weight: 400;
-  }
-
-  .hero p {
+  .hero-intro {
     max-width: 750px;
     margin: 1.5rem auto;
+    line-height: 1.7;
   }
+
+  .hero-university {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  .hero-link {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.9rem 1.5rem;
+    background: #9D2235;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .hero-link:hover {
+    background: #7d192a;
+    color: white;
+  }
+
+  /* RESEARCH CONTENT */
+
+  .research-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .research-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .research-image {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .research-image img {
+    display: block;
+    width: 60%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  /* EXPLORE THE LAB */
 
   .home-links {
     display: flex;
@@ -113,56 +155,27 @@ import MainLayout from "../layouts/MainLayout.astro";
     border-radius: 5px;
   }
 
+  /* MOBILE LAYOUT */
+
   @media (max-width: 768px) {
-    .hero {
-      padding: 3rem 1rem;
+    .hero-intro {
+      padding: 0 1rem;
     }
 
-    .hero h1 {
-      font-size: 2rem;
+    .research-content {
+      flex-direction: column;
+    }
+
+    .research-image {
+      width: 100%;
+    }
+
+    .research-image img {
+      width: 100%;
     }
 
     .home-links {
       flex-direction: column;
     }
   }
-
-
-.research-content {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.research-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.research-image {
-  flex: 1;
-  min-width: 1;
-  display: flex;
-  justify-content: flex-start;
-}
-
-.research-image img {
-  display: block;
-  width: 60.00%;
-  height: auto;
-  object-fit: cover;
-  border-radius: 8px;
-
-}
-
-@media (max-width: 768px) {
-  .research-content {
-    flex-direction: column;
-  }
-
-  .research-image {
-    width: 100%;
-  }
-}
-
 </style>

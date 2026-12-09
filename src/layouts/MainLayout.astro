@@ -18,8 +18,16 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       name="description"
       content="Neuroeconomics Lab at Temple University"
     />
-    <title>{title}</title>
-  </head>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+  <title>{title}</title>
+</head>
 
   <body>
     <header class="site-header">
@@ -34,7 +42,19 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       <li><a href={basePath}>Home</a></li>
       <li><a href={`${basePath}research/`}>Research</a></li>
       <li><a href={`${basePath}publications/`}>Publications</a></li>
-      <li><a href={`${basePath}people/`}>People</a></li>
+      <li class="dropdown">
+        <a href={`${basePath}people/`}>
+          People <span class="dropdown-arrow"></span>
+        </a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href={`${basePath}people/`}>Current Members</a>
+          </li>
+          <li>
+            <a href={`${basePath}people/lab-alum/`}>Lab Alumni</a>
+          </li>
+        </ul>
+      </li>
       <li><a href={`${basePath}join-us/`}>Join Us</a></li>
       <li><a href={`${basePath}participate/`}>Participate</a></li>
       <li><a href={`${basePath}news/`}>News</a></li>
@@ -55,4 +75,58 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       </div>
     </footer>
   </body>
+
+  <style>
+    /* PEOPLE DROPDOWN */
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
+      padding: 0.5rem 0;
+      margin: 0;
+      list-style: none;
+      background: white;
+      border-top: 3px solid #9D2235;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: #333;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .dropdown-menu li a:hover {
+      background: #f5f5f5;
+      color: #9D2235;
+    }
+
+    /* Show dropdown when hovering over People */
+    .dropdown:hover .dropdown-menu {
+      display: block;
+}
+/* DROPDOWN ARROW */
+  .dropdown-arrow {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 5px;
+    vertical-align: middle;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when hovering over dropdown */
+  .dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+  </style>
 </html>

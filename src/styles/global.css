@@ -170,7 +170,7 @@ button:focus-visible,
 
 main {
   min-height: 60vh;
-  padding: 3rem 0;
+  padding: 0rem 0;
 }
 
 .page-title {
@@ -179,6 +179,7 @@ main {
 }
 
 .section {
+  margin-top: 3rem;
   margin-bottom: 3rem;
 }
 
@@ -227,9 +228,85 @@ main {
   font-weight: 600;
 }
 
+/* ==========================================
+   8. HOMEPAGE HERO BACKGROUND
+   ========================================== */
+
+.home-hero {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #222;
+}
+
+/* Background image with blur */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) brightness(0.35);
+  transform: scale(1.03);
+  z-index: 0;
+}
+
+/* Keep text sharp and readable */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+  color: white;
+  font-family: "Fira Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  color: white;
+}
+
+.hero-content p {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0;
+  color: white;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+  .home-hero {
+    min-height: 350px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero-content p {
+    font-size: 1.2rem;
+  }
+
+/* Remove space between navigation and homepage hero */
+  main:has(.home-hero) {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .home-hero {
+    margin-top: 0 !important;
+  }
+}
+
 
 /* ==========================================
-   8. RESEARCHER PROFILE CARDS
+   9. RESEARCHER PROFILE CARDS
    ========================================== */
 
 .member-card {
@@ -262,7 +339,7 @@ main {
 
 
 /* ==========================================
-   9. PUBLICATION LISTINGS
+   10. PUBLICATION LISTINGS
    ========================================== */
 
 .publication-card {
@@ -286,7 +363,7 @@ main {
 
 
 /* ==========================================
-   10. NEWS ITEMS
+   11. NEWS ITEMS
    ========================================== */
 
 .news-card {
@@ -311,7 +388,7 @@ main {
 
 
 /* ==========================================
-   11. FOOTER
+   12. FOOTER
    ========================================== */
 
 .site-footer {
@@ -331,7 +408,7 @@ main {
 
 
 /* ==========================================
-   12. RESPONSIVE IMAGES
+   13. RESPONSIVE IMAGES
    ========================================== */
 
 img {
@@ -341,7 +418,7 @@ img {
 
 
 /* ==========================================
-   13. MOBILE RESPONSIVENESS
+   14. MOBILE RESPONSIVENESS
    ========================================== */
 
 @media (max-width: 768px) {
@@ -394,7 +471,7 @@ img {
 
 
 /* ==========================================
-   14. SMALL MOBILE SCREENS
+   15. SMALL MOBILE SCREENS
    ========================================== */
 
 @media (max-width: 480px) {
