@@ -12,16 +12,14 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
 
   <section class="people-intro">
     <div class="container">
-      <h1>Our People</h1>
+      <h1>Meet Our Team</h1>
       <p>
-        Meet the researchers, students, and collaborators who make up
-        the Neuroeconomics Lab at Temple University.
+        Meet the staff, students, and researchers who make up the Neuroeconomics Lab.
       </p>
     </div>
   </section>
 
   <section class="container people-section">
-    <h2>Meet Our Team</h2>
 
     <div class="people-grid">
       {people.map((member) => (
@@ -31,10 +29,12 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
           data-name={member.name}
           data-position={member.position}
           data-bio={member.bio}
+          data-major={member.major || ""}
           data-interests={member.interests.join(" • ")}
           data-outside={member.outsideLab}
           data-email={member.email}
           data-linkedin={member.linkedin}
+          data-image={member.image ? `${basePath}${member.image}` : ""}
           aria-label={`View profile of ${member.name}`}
         >
           {member.image ? (
@@ -60,43 +60,148 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
 </section>
 
 <dialog id="profile-dialog" class="profile-dialog">
-  <button
-    type="button"
-    class="close-profile"
-    aria-label="Close profile"
-  >
-    &times;
-  </button>
+  <button class="close-profile" aria-label="Close profile">&times;</button>
 
-  <div class="profile-content">
-    <h2 id="profile-name"></h2>
-    <p id="profile-position" class="profile-position"></p>
+  <div class="profile-layout">
 
-    <div class="profile-details">
-      <h3>About</h3>
-      <p id="profile-bio"></p>
-
-      <h3>Research Interests</h3>
-      <p id="profile-interests"></p>
-
-      <h3>Outside the Lab</h3>
-      <p id="profile-outside"></p>
+    <div class="profile-image-container">
+      <img
+        id="profile-image"
+        class="profile-dialog-image"
+        src=""
+        alt=""
+        hidden
+      />
     </div>
 
-    <div class="profile-contact">
-      <a id="profile-email">Email</a>
-      <a id="profile-linkedin" target="_blank" rel="noopener noreferrer">
-        LinkedIn
-      </a>
+    <div class="profile-content">
+      <h2 id="profile-name"></h2>
+      <p id="profile-position" class="profile-position"></p>
+
+      <div class="profile-details">
+        <h3>Biography</h3>
+        <p id="profile-bio"></p>
+
+        <h3 id="profile-interests-heading">Research Interests</h3>
+        <p id="profile-interests"></p>
+
+        <h3>Interests</h3>
+        <p id="profile-outside"></p>
+      </div>
+
+      <div class="profile-contact">
+        <a id="profile-email">Email</a>
+        <a id="profile-linkedin">LinkedIn</a>
+      </div>
     </div>
+
   </div>
 </dialog>
 
 </MainLayout>
 
 <style>
+  .profile-dialog {
+  position: fixed;
+  width: min(1100px, calc(100% - 2rem));
+  max-height: 85vh;
+  overflow-y: auto;
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+  .profile-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
+  .profile-layout {
+    display: grid;
+    grid-template-columns: 480px minmax(0, 1fr);
+    min-height: 300px;
+  }
+
+  .profile-image-container {
+    background: #f1f1f1;
+    min-height: 100%;
+  }
+
+  .profile-dialog-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .profile-dialog-image[hidden] {
+    display: none;
+  }
+
+  .profile-content {
+    padding: 2.5rem;
+  }
+
+  .profile-content h2 {
+    color: #9D2235;
+    font-size: 1.8rem;
+    margin: 0 2rem 0.4rem 0;
+  }
+
+  .profile-position {
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 1.75rem;
+  }
+
+  .profile-details h3 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.4rem;
+    color: #333;
+  }
+
+  .profile-details p {
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .profile-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .profile-contact a {
+    color: #9D2235;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .profile-contact a:hover {
+    text-decoration: underline;
+  }
+
+  .profile-contact a[hidden] {
+    display: none;
+  }
+
+  .close-profile {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 2;
+}
+  }
   .people-intro {
-    background: #f5f5f5;
+    background: #ffffff;
     padding: 3.5rem 0;
     text-align: center;
   }
@@ -105,12 +210,14 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     color: #9D2235;
     font-size: 2.5rem;
     margin-bottom: 1rem;
+    text-align:center;
   }
 
   .people-intro p {
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.7;
+    text-align: center;
   }
 
   .people-section {
@@ -130,10 +237,17 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   }
 
   .member-card {
+    display: block;
+    width: 100%;
+    padding: 0;
     overflow: hidden;
     background: white;
     border: 1px solid #e5e5e5;
     border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -145,10 +259,11 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   .member-photo {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 320px;
     object-fit: cover;
     object-position: center;
-  }
+}
+}
 
   .photo-placeholder {
     display: flex;
@@ -159,8 +274,12 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   }
 
   .member-card-info {
+    display: block;
+    width: 100%;
     padding: 1.25rem;
-  }
+    background: rgb(248, 247, 247);
+    box-sizing: border-box;
+}
 
   .member-card-info h3 {
     color: #9D2235;
@@ -286,6 +405,25 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
         padding: 2rem 1.5rem;
       }
     }
+    @media (max-width: 650px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+    .profile-image-container {
+      height: 300px;
+      min-height: 0;
+    }
+
+    .profile-dialog-image {
+      height: 300px;
+      min-height: 0;
+    }
+
+    .profile-content {
+      padding: 2rem 1.5rem;
+    }
+  }
   }
 </style>
 
@@ -332,6 +470,12 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
 
   memberCards.forEach((card) => {
     card.addEventListener("click", () => {
+      const profileImage = document.querySelector("#profile-image");
+
+      profileImage.src = card.dataset.image || "";
+      profileImage.alt = `Portrait of ${card.dataset.name}`;
+      profileImage.hidden = !card.dataset.image;
+      
       if (!dialog) return;
 
       if (profileName) {
@@ -348,6 +492,15 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
 
       if (profileInterests) {
         profileInterests.textContent = card.dataset.interests || "";
+        const interestsHeading = document.querySelector("#profile-interests-heading");
+
+        if (card.dataset.position === "Undergraduate Researcher") {
+          interestsHeading.textContent = "Major";
+          document.querySelector("#profile-interests").textContent = card.dataset.major;
+        } else {
+          interestsHeading.textContent = "Research Interests";
+          document.querySelector("#profile-interests").textContent = card.dataset.interests;
+}
       }
 
       if (profileOutside) {
