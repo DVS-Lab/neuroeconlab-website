@@ -1,6 +1,6 @@
 const people = [
   {
-    name: "Dr. David V. Smith",
+    name: "David V. Smith, PhD",
     position: "Principal Investigator",
     image: "/images/people/david-smith.jpg",
     bio: "Dr. Smith is an Associate Professor of Psychology and Neuroscience at Temple University, where he directs the Neuroeconomics Laboratory and serve as Associate Director of Temple’s Brain Research and Imaging Center. He earned his Ph.D. in Cognitive Neuroscience from Duke University in 2012 and completed a postdoctoral fellowship at Rutgers University–Newark before joining Temple in 2017. He has received Temple’s Psychology Honors Excellence in Mentoring Award, the College of Liberal Arts Presidential Faculty Award, and been recognized as a Rising Star and a Fellow by the Association for Psychological Science. Finally, he serve as an Associate Editor at Collabra: Psychology and as an active peer reviewer for nearly 100 journals across neuroscience, psychology, and decision science.",
@@ -42,7 +42,7 @@ const people = [
     linkedin: "https://www.linkedin.com/in/ryan-gephart-215690383/"
   },
   {
-    name: "Jacob Stanley",
+    name: "Jacob Stanley, PhD",
     position: "Postdoctoral Scholar",
     image: "/images/people/jacob-stanley.jpg",
     bio: "Jacob is a postdoctoral fellow in the Neuroeconomics Lab at Temple University. Jacob received his Ph.D. in Experimental Psychology, specializing in Cognitive and Neural Sciences at the University of South Carolina.",
@@ -59,70 +59,70 @@ const people = [
     name: "Derrick Dwamena",
     position: "Doctoral Student",
     image: "/images/people/derrick-dwamena.jpeg",
-    bio: "Alex assists with behavioral research examining reward sensitivity and social interactions.",
+    bio: "",
     interests: [
-      "Cognitive neuroscience",
-      "Clinical psychology",
-      "Aging"
+      "",
+      "",
+      ""
     ],
-    outsideLab: "Alex enjoys photography and playing sports.",
-    email: "alex.johnson@temple.edu",
+    outsideLab: "",
+    email: "derrick.dwamena@temple.edu",
     linkedin: ""
   },
   {
     name: "Shenghan Wang",
     position: "Doctoral Student",
     image: "/images/people/shenghan-wang.jpg",
-    bio: "Alex assists with behavioral research examining reward sensitivity and social interactions.",
+    bio: "",
     interests: [
-      "Cognitive neuroscience",
-      "Clinical psychology",
-      "Aging"
+      "",
+      "",
+      ""
     ],
-    outsideLab: "Alex enjoys photography and playing sports.",
-    email: "alex.johnson@temple.edu",
+    outsideLab: "",
+    email: "shenghan.wang@temple.edu",
     linkedin: ""
   },
   {
     name: "Rebecca Reyes",
     position: "Master's Student",
     image: "/images/people/rebecca-reyes.png",
-    bio: "Alex assists with behavioral research examining reward sensitivity and social interactions.",
+    bio: "",
     interests: [
-      "Cognitive neuroscience",
-      "Clinical psychology",
-      "Aging"
+      "",
+      "",
+      ""
     ],
-    outsideLab: "Alex enjoys photography and playing sports.",
-    email: "alex.johnson@temple.edu",
+    outsideLab: "",
+    email: "rebecca.reyes@temple.edu",
     linkedin: ""
   },
   {
     name: "Katie Rodman",
     position: "Master's Student",
     image: "/images/people/katie-rodman.jpg",
-    bio: "Alex assists with behavioral research examining reward sensitivity and social interactions.",
+    bio: "",
     interests: [
-      "Cognitive neuroscience",
-      "Clinical psychology",
-      "Aging"
+      "",
+      "",
+      ""
     ],
-    outsideLab: "Alex enjoys photography and playing sports.",
-    email: "alex.johnson@temple.edu",
+    outsideLab: "",
+    email: "katherine.rodman001@temple.edu",
     linkedin: ""
   },
   {
     name: "Riccardo Ferrero",
     position: "Master's Student",
     image: "/images/people/riccardo-ferrero.jpg",
-    bio: "Alex assists with behavioral research examining reward sensitivity and social interactions.",
+    bio: "",
     interests: [
-      "Cognitive neuroscience",
-      "Clinical psychology",
-      "Aging"
+      "",
+      "",
+      ""
     ],
-    outsideLab: "Alex enjoys photography and playing sports.",
-    email: "alex.johnson@temple.edu",
+    outsideLab: "",
+    email: "riccardo.ferrero@temple.edu",
     linkedin: ""
   },
   {
@@ -130,10 +130,87 @@ const people = [
     position: "Undergraduate Researcher",
     major: "Neuroscience",
     image: "/images/people/puja-saha.png",
-    bio: "Alex assists with behavioral research examining reward sensitivity and social interactions.",
+    bio: "",
     interests: [],
-    outsideLab: "Alex enjoys photography and playing sports.",
-    email: "alex.johnson@temple.edu",
+    outsideLab: "",
+    email: "puja.saha@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Arun Lakshmanan ",
+    position: "Undergraduate Researcher",
+    major: "Neuroscience",
+    image: "/images/people/arun-lakshmanan.jpg",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "arunachalam.lakshmanan@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Dilver Singh ",
+    position: "Undergraduate Researcher",
+    major: "Neuroscience",
+    image: "/images/people/dilver-singh.jpg",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "dilver.singh@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Labib Sheikh",
+    position: "Undergraduate Researcher",
+    major: "Neuroscience",
+    image: "/images/people/labib-sheikh.jpg",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "labib.sheikh@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Pari Patel",
+    position: "Undergraduate Researcher",
+    major: "Psychology",
+    image: "/images/people/pari-patel.png",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "pari.patel0008@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Annabelle Wood",
+    position: "Undergraduate Researcher",
+    major: "Psychology",
+    image: "/images/people/annabelle-wood.jpg",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "annabelle.wood@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Kaelyn Carr",
+    position: "Undergraduate Researcher",
+    major: "Mathematical Economics, Minor in German",
+    image: "/images/people/kaelyn-carr.png",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "kaelyn.carr0002@temple.edu",
+    linkedin: ""
+  },
+  {
+    name: "Kayla Kiss",
+    position: "Undergraduate Researcher",
+    major: "Psychology",
+    image: "/images/people/kayla-kiss.jpg",
+    bio: "",
+    interests: [],
+    outsideLab: "",
+    email: "kayla.kiss@temple.edu",
     linkedin: ""
   }
 ];

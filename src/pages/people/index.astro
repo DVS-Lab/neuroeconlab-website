@@ -30,7 +30,7 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
           data-position={member.position}
           data-bio={member.bio}
           data-major={member.major || ""}
-          data-interests={member.interests.join(" • ")}
+          data-interests={member.interests.join("\n")}
           data-outside={member.outsideLab}
           data-email={member.email}
           data-linkedin={member.linkedin}
@@ -63,7 +63,6 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   <button class="close-profile" aria-label="Close profile">&times;</button>
 
   <div class="profile-layout">
-
     <div class="profile-image-container">
       <img
         id="profile-image"
@@ -85,23 +84,26 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
         <h3 id="profile-interests-heading">Research Interests</h3>
         <p id="profile-interests"></p>
 
-        <h3>Interests</h3>
+        <h3>Outside the Lab</h3>
         <p id="profile-outside"></p>
       </div>
 
+      <!-- Contact information should be inside profile-content -->
       <div class="profile-contact">
         <a id="profile-email">Email</a>
         <a id="profile-linkedin">LinkedIn</a>
       </div>
     </div>
-
   </div>
 </dialog>
 
 </MainLayout>
 
 <style>
-  .profile-dialog {
+
+/* PROFILE POPUP */
+
+.profile-dialog {
   position: fixed;
   width: min(1100px, calc(100% - 2rem));
   max-height: 85vh;
@@ -112,424 +114,403 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
 
-  .profile-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.65);
+.profile-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 580px minmax(0, 1fr);
+  min-height: 500px;
+}
+
+.profile-image-container {
+  background: #f1f1f1;
+  min-height: 100%;
+}
+
+.profile-dialog-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.profile-dialog-image[hidden] {
+  display: none;
+}
+
+/* Profile text and layout */
+
+.profile-content {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  box-sizing: border-box;
+}
+
+.profile-content h2 {
+  color: #9D2235;
+  font-size: 1.8rem;
+  margin: 0 2rem 0.4rem 0;
+}
+
+.profile-position {
+  color: #666;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  line-height: 1.2;
+}
+
+.profile-details {
+  flex-grow: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.profile-details h3 {
+  font-size: 1.1rem;
+  margin: 1rem 0 0.4rem;
+  color: #333;
+}
+
+.profile-details p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+#profile-interests {
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+/* Contact information */
+
+.profile-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.profile-contact a {
+  color: #9D2235;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-contact a:hover {
+  text-decoration: underline;
+}
+
+.profile-contact a[hidden] {
+  display: none;
+}
+
+/* Close button */
+
+.close-profile {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* PEOPLE PAGE */
+
+.people-intro {
+  background: #ffffff;
+  padding: 3.5rem 0;
+  text-align: center;
+}
+
+.people-intro h1 {
+  color: #9D2235;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.people-intro p {
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.people-section {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+.people-section h2 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+/* PROFILE CARDS */
+
+.member-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.member-card:focus-visible {
+  outline: 3px solid #9D2235;
+  outline-offset: 3px;
+}
+
+.member-photo {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeeee;
+  color: #666666;
+}
+
+.member-card-info {
+  display: block;
+  width: 100%;
+  padding: 1.25rem;
+  background: rgb(248, 247, 247);
+  box-sizing: border-box;
+}
+
+.member-card-info h3 {
+  color: #9D2235;
+  font-size: 1.25rem;
+  margin: 0 0 0.4rem;
+}
+
+.member-card-info p {
+  color: #555;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.member-card-info span {
+  color: #9D2235;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 900px) {
+  .people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .profile-layout {
-    display: grid;
-    grid-template-columns: 480px minmax(0, 1fr);
-    min-height: 300px;
+    grid-template-columns: 40% minmax(0, 1fr);
   }
-
-  .profile-image-container {
-    background: #f1f1f1;
-    min-height: 100%;
-  }
-
-  .profile-dialog-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 500px;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  .profile-dialog-image[hidden] {
-    display: none;
-  }
-
-  .profile-content {
-    padding: 2.5rem;
-  }
-
-  .profile-content h2 {
-    color: #9D2235;
-    font-size: 1.8rem;
-    margin: 0 2rem 0.4rem 0;
-  }
-
-  .profile-position {
-    color: #666;
-    font-weight: 600;
-    margin-bottom: 1.75rem;
-  }
-
-  .profile-details h3 {
-    font-size: 1.1rem;
-    margin: 1.5rem 0 0.4rem;
-    color: #333;
-  }
-
-  .profile-details p {
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  .profile-contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-
-  .profile-contact a {
-    color: #9D2235;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .profile-contact a:hover {
-    text-decoration: underline;
-  }
-
-  .profile-contact a[hidden] {
-    display: none;
-  }
-
-  .close-profile {
-    position: absolute;
-    top: 0.75rem;
-    right: 1rem;
-    background: none;
-    border: none;
-    color: #555;
-    font-size: 2rem;
-    cursor: pointer;
-    z-index: 2;
 }
-  }
-  .people-intro {
-    background: #ffffff;
-    padding: 3.5rem 0;
-    text-align: center;
-  }
 
-  .people-intro h1 {
-    color: #9D2235;
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    text-align:center;
-  }
-
-  .people-intro p {
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.7;
-    text-align: center;
-  }
-
-  .people-section {
-    padding-top: 3rem;
-    padding-bottom: 4rem;
-  }
-
-  .people-section h2 {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-
+@media (max-width: 650px) {
   .people-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
-  .member-card {
-    display: block;
-    width: 100%;
+  .people-intro {
+    padding: 2.5rem 1rem;
+  }
+
+  .profile-dialog {
+    width: min(650px, calc(100% - 2rem));
     padding: 0;
-    overflow: hidden;
-    background: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    text-align: left;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .member-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-  }
-
-  .member-photo {
-    display: block;
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    object-position: center;
-}
-}
-
-  .photo-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eeeeee;
-    color: #666666;
-  }
-
-  .member-card-info {
-    display: block;
-    width: 100%;
-    padding: 1.25rem;
-    background: rgb(248, 247, 247);
-    box-sizing: border-box;
-}
-
-  .member-card-info h3 {
-    color: #9D2235;
-    font-size: 1.25rem;
-    margin: 0 0 0.4rem;
-  }
-
-  .member-card-info p {
-    color: #555;
-    margin: 0 0 1rem;
-    font-size: 0.95rem;
-  }
-
-  .member-card-info span {
-    color: #9D2235;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-
-  @media (max-width: 900px) {
-    .people-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .people-grid {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .people-intro {
-      padding: 2.5rem 1rem;
-    }
-
-      /* Make profile cards behave like buttons */
-    .member-card {
-      width: 100%;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-      font: inherit;
-      color: inherit;
-    }
-
-    .member-card:focus-visible {
-      outline: 3px solid #9D2235;
-      outline-offset: 3px;
-}
-    /* Profile modal */
-    .profile-dialog {
-      position: fixed;
-      width: min(650px, calc(100% - 2rem));
-      max-height: 85vh;
-      overflow-y: auto;
-      border: none;
-      border-radius: 10px;
-      padding: 2.5rem;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .profile-dialog::backdrop {
-      background: rgba(0, 0, 0, 0.65);
-    }
-
-    .close-profile {
-      position: absolute;
-      top: 0.75rem;
-      right: 1rem;
-      background: none;
-      border: none;
-      color: #555;
-      font-size: 2rem;
-      cursor: pointer;
-    }
-
-    .profile-content h2 {
-      color: #9D2235;
-      font-size: 1.8rem;
-      margin: 0 2rem 0.4rem 0;
-    }
-
-    .profile-position {
-      color: #666;
-      font-weight: 600;
-      margin-bottom: 1.75rem;
-    }
-
-    .profile-details h3 {
-      font-size: 1.1rem;
-      margin: 1.5rem 0 0.4rem;
-      color: #333;
-    }
-
-    .profile-details p {
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .profile-contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .profile-contact a {
-      color: #9D2235;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .profile-contact a:hover {
-      text-decoration: underline;
-    }
-
-    .profile-contact a[hidden] {
-      display: none;
-    }
-
-    @media (max-width: 600px) {
-      .profile-dialog {
-        padding: 2rem 1.5rem;
-      }
-    }
-    @media (max-width: 650px) {
   .profile-layout {
     grid-template-columns: 1fr;
   }
 
-    .profile-image-container {
-      height: 300px;
-      min-height: 0;
-    }
-
-    .profile-dialog-image {
-      height: 300px;
-      min-height: 0;
-    }
-
-    .profile-content {
-      padding: 2rem 1.5rem;
-    }
+  .profile-image-container {
+    height: 300px;
+    min-height: 0;
   }
+
+  .profile-dialog-image {
+    height: 300px;
+    min-height: 0;
+  }
+
+  .profile-content {
+    min-height: 500px;
+    padding: 2rem 1.5rem;
+  }
+
   }
 </style>
 
 <script>
-  const dialog = document.querySelector<HTMLDialogElement>(
-    "#profile-dialog"
-  );
 
-  const closeButton = document.querySelector<HTMLButtonElement>(
-    ".close-profile"
-  );
+const dialog = document.querySelector<HTMLDialogElement>(
+  "#profile-dialog"
+);
 
-  const profileName = document.querySelector<HTMLElement>(
-    "#profile-name"
-  );
+const closeButton = document.querySelector<HTMLButtonElement>(
+  ".close-profile"
+);
 
-  const profilePosition = document.querySelector<HTMLElement>(
-    "#profile-position"
-  );
+const profileName = document.querySelector<HTMLElement>(
+  "#profile-name"
+);
 
-  const profileBio = document.querySelector<HTMLElement>(
-    "#profile-bio"
-  );
+const profilePosition = document.querySelector<HTMLElement>(
+  "#profile-position"
+);
 
-  const profileInterests = document.querySelector<HTMLElement>(
-    "#profile-interests"
-  );
+const profileBio = document.querySelector<HTMLElement>(
+  "#profile-bio"
+);
 
-  const profileOutside = document.querySelector<HTMLElement>(
-    "#profile-outside"
-  );
+const profileInterests = document.querySelector<HTMLElement>(
+  "#profile-interests"
+);
 
-  const profileEmail = document.querySelector<HTMLAnchorElement>(
-    "#profile-email"
-  );
+const profileOutside = document.querySelector<HTMLElement>(
+  "#profile-outside"
+);
 
-  const profileLinkedin = document.querySelector<HTMLAnchorElement>(
-    "#profile-linkedin"
-  );
+const profileEmail = document.querySelector<HTMLAnchorElement>(
+  "#profile-email"
+);
 
-  const memberCards = document.querySelectorAll<HTMLButtonElement>(
-    ".member-card"
-  );
+const profileLinkedin = document.querySelector<HTMLAnchorElement>(
+  "#profile-linkedin"
+);
 
-  memberCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const profileImage = document.querySelector("#profile-image");
+const profileImage = document.querySelector<HTMLImageElement>(
+  "#profile-image"
+);
 
+const interestsHeading = document.querySelector<HTMLElement>(
+  "#profile-interests-heading"
+);
+
+const memberCards = document.querySelectorAll<HTMLButtonElement>(
+  ".member-card"
+);
+
+memberCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    if (!dialog) return;
+
+    // Profile image
+    if (profileImage) {
       profileImage.src = card.dataset.image || "";
       profileImage.alt = `Portrait of ${card.dataset.name}`;
       profileImage.hidden = !card.dataset.image;
-      
-      if (!dialog) return;
+    }
 
-      if (profileName) {
-        profileName.textContent = card.dataset.name || "";
+    // Basic profile information
+    if (profileName) {
+      profileName.textContent = card.dataset.name || "";
+    }
+
+    if (profilePosition) {
+      profilePosition.textContent = card.dataset.position || "";
+    }
+
+    if (profileBio) {
+      profileBio.textContent = card.dataset.bio || "";
+    }
+
+    // Major for undergraduate researchers;
+    // research interests for everyone else
+    if (card.dataset.position === "Undergraduate Researcher") {
+      if (interestsHeading) {
+        interestsHeading.textContent = "Major";
       }
 
-      if (profilePosition) {
-        profilePosition.textContent = card.dataset.position || "";
+      if (profileInterests) {
+        profileInterests.textContent = card.dataset.major || "";
       }
-
-      if (profileBio) {
-        profileBio.textContent = card.dataset.bio || "";
+    } else {
+      if (interestsHeading) {
+        interestsHeading.textContent = "Research Interests";
       }
 
       if (profileInterests) {
         profileInterests.textContent = card.dataset.interests || "";
-        const interestsHeading = document.querySelector("#profile-interests-heading");
-
-        if (card.dataset.position === "Undergraduate Researcher") {
-          interestsHeading.textContent = "Major";
-          document.querySelector("#profile-interests").textContent = card.dataset.major;
-        } else {
-          interestsHeading.textContent = "Research Interests";
-          document.querySelector("#profile-interests").textContent = card.dataset.interests;
-}
       }
-
-      if (profileOutside) {
-        profileOutside.textContent = card.dataset.outside || "";
-      }
-
-      if (profileEmail) {
-        const email = card.dataset.email || "";
-        profileEmail.href = email ? `mailto:${email}` : "";
-        profileEmail.hidden = !email;
-      }
-
-      if (profileLinkedin) {
-        const linkedin = card.dataset.linkedin || "";
-        profileLinkedin.href = linkedin;
-        profileLinkedin.hidden = !linkedin;
-      }
-
-      dialog.showModal();
-    });
-  });
-
-  closeButton?.addEventListener("click", () => {
-    dialog?.close();
-  });
-
-  dialog?.addEventListener("click", (event) => {
-    if (event.target === dialog) {
-      dialog.close();
     }
+
+    // Outside the lab
+    if (profileOutside) {
+      profileOutside.textContent = card.dataset.outside || "";
+    }
+
+    // Email address
+    if (profileEmail) {
+      const email = card.dataset.email || "";
+      profileEmail.href = email ? `mailto:${email}` : "";
+      profileEmail.textContent = email;
+      profileEmail.hidden = !email;
+    }
+
+    // LinkedIn
+    if (profileLinkedin) {
+      const linkedin = card.dataset.linkedin || "";
+      profileLinkedin.href = linkedin;
+      profileLinkedin.hidden = !linkedin;
+    }
+
+    dialog.showModal();
   });
+});
+
+// Close button
+closeButton?.addEventListener("click", () => {
+  dialog?.close();
+});
+
+// Close when clicking outside the popup
+dialog?.addEventListener("click", (event) => {
+  if (event.target === dialog) {
+    dialog.close();
+  }
+});
+
 </script>
