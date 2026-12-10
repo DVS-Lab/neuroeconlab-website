@@ -26,6 +26,8 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       rel="stylesheet"
     />
 
+    <link rel="icon" type="image/png" href={`${basePath}public/images/favicon.png`} />
+
   <title>{title}</title>
 </head>
 
@@ -34,8 +36,13 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       <div class="container">
         <div class="site-nav">
   <a href={basePath} class="site-title">
-    Neuroeconomics Lab
-  </a>
+    <img
+      src={`${basePath}images/neuroeconomics-icon.png`}
+      alt=""
+      class="header-logo"
+    />
+  <span>Neuroeconomics Lab</span>
+</a>
 
   <nav>
     <ul class="nav-links">

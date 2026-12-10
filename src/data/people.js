@@ -6,7 +6,7 @@ const people = [
     bio: "Dr. Smith is an Associate Professor of Psychology and Neuroscience at Temple University, where he directs the Neuroeconomics Laboratory and serve as Associate Director of Temple’s Brain Research and Imaging Center. He earned his Ph.D. in Cognitive Neuroscience from Duke University in 2012 and completed a postdoctoral fellowship at Rutgers University–Newark before joining Temple in 2017. He has received Temple’s Psychology Honors Excellence in Mentoring Award, the College of Liberal Arts Presidential Faculty Award, and been recognized as a Rising Star and a Fellow by the Association for Psychological Science. Finally, he serve as an Associate Editor at Collabra: Psychology and as an active peer reviewer for nearly 100 journals across neuroscience, psychology, and decision science.",
     interests: [
       "Decision-making across the lifespan",
-      "Individual differences in decisin-making",
+      "Individual differences in decision-making",
       ""
     ],
     outsideLab: "",
@@ -100,16 +100,16 @@ const people = [
   {
     name: "Katie Rodman",
     position: "Master's Student",
-    image: "/images/people/katie-rodman.jpg",
-    bio: "",
+    image: "/images/people/katie-rodman.jpeg",
+    bio: "Katie is a second-year master's student studying Neuroscience. She received an undergraduate degree from Montclair State University in Psychology and Spanish.",
     interests: [
-      "",
-      "",
-      ""
+      "Social decision making",
+      "Cognitive changes across aging",
+      "Psychosocial vulnerabilities"
     ],
-    outsideLab: "",
+    outsideLab: "Outside of the lab, Katie enjoys reading, coaching volleyball, and trying new coffee shops.",
     email: "katherine.rodman001@temple.edu",
-    linkedin: ""
+    linkedin: "http://www.linkedin.com/in/katie-rodman-33bab13aa"
   },
   {
     name: "Riccardo Ferrero",

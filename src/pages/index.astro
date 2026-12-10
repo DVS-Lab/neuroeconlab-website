@@ -22,63 +22,181 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   </section>
 
 
-  <!-- OUR RESEARCH SECTION -->
-  <section class="container section">
-    <h2>Our Research</h2>
+<!-- OUR RESEARCH SECTION -->
+<section class="container section">
+  <div class="research-content">
 
-    <div class="research-content">
-      <div class="research-text">
-        <p>
-          How do we process and compare different types of rewards and experiences?
-        </p>
+    <div class="research-text">
+      <h2>Our Research</h2>
 
-        <p>
-          How do we trust other people and cooperate in group settings?
-        </p>
+      <p>
+        How do we process and compare different types of rewards and experiences?
+      </p>
 
-        <p>
-          Why do these decisions go awry in some people but not others?
-        </p>
+      <p>
+        How do we trust other people and cooperate in group settings?
+      </p>
 
-        <p>
-          What intervention strategies can be developed for vulnerable populations?
-        </p>
+      <p>
+        Why do these decisions go awry in some people but not others?
+      </p>
 
-        <p>
-          Our laboratory investigates the neural mechanisms that underlie
-          responses to social and economic incentives and how those responses
-          influence our decisions. To understand the mechanistic links between
-          incentives and our behavior, we utilize an interdisciplinary approach,
-          incorporating perspectives from neuroscience, psychology, and economics.
-        </p>
-      </div>
+      <p>
+        What intervention strategies can be developed for vulnerable populations?
+      </p>
 
-      <div class="research-image">
-        <img
-          src={`${basePath}images/neuroeconomics-logo.jpg`}
-          alt="Neuroeconomics Lab logo"
-        />
-      </div>
+      <p>
+        Our laboratory investigates the neural mechanisms that underlie
+        responses to social and economic incentives and how those responses
+        influence our decisions. To understand the mechanistic links between
+        incentives and our behavior, we utilize an interdisciplinary approach,
+        incorporating perspectives from neuroscience, psychology, and economics.
+        To examine these issues, we use a combination of behavioral modeling,
+        functional magnetic resonance imaging (fMRI), and transcranial current
+        stimulation (TCS).
+      </p>
+
+      <p>
+        Our current work falls under three interrelated themes:
+      </p>
     </div>
-  </section>
 
-
-  <!-- EXPLORE THE LAB SECTION -->
-  <section class="container section">
-    <h2>Explore the Lab</h2>
-
-    <div class="home-links">
-      <a href={`${basePath}people/`}>Meet Our Team</a>
-
-      <a href={`${basePath}publications/`}>
-        Our Publications
-      </a>
-
-      <a href={`${basePath}participate/`}>
-        Participate in Research
-      </a>
+    <div class="research-image">
+      <img
+        src={`${basePath}images/homepage-1.jpg`}
+        alt="Neuroeconomics Lab research"
+      />
     </div>
-  </section>
+
+  </div>
+</section>
+
+
+<!-- BRAIN CONNECTIVITY -->
+<section class="container section">
+  <div class="brain-connectivity-layout">
+
+    <!-- IMAGE ON LEFT -->
+    <div class="brain-connectivity-image">
+      <img
+        src={`${basePath}images/homepage-2.jpg`}
+        alt="Brain connectivity and decision making"
+      />
+    </div>
+
+    <!-- TEXT ON RIGHT -->
+    <div class="brain-connectivity-text">
+      <h2>1.) Brain Connectivity Underlying Decision Making and Reward Processing</h2>
+
+      <p>
+        Much of our work has focused on the neural mechanisms that support how humans
+        make social and economic decisions and process the outcomes that result from
+        those decisions. Our studies have shown how connectivity between multiple brain
+        regions contributes to decision making and reward processing. To examine whether
+        brain connectivity plays a causal role in decision making and reward processing,
+        we are using transcranial alternating current stimulation in a wide range of
+        multi-modal studies. This line of work is currently supported by a grant from
+        the {" "}
+        <a href="https://reporter.nih.gov/project-details/9374005" target="_blank" rel="noopener noreferrer">
+          <strong>National Institute of Mental &amp; Health</strong>
+        </a>.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SOCIAL AND ECONOMIC DECISION MAKING ACROSS THE LIFESPAN -->
+<section class="container section">
+  <div class="lifespan-layout">
+
+    <!-- TEXT ON LEFT -->
+    <div class="lifespan-text">
+      <h2>2.) Social and Economic Decision Making Across the Lifespan</h2>
+
+      <p>
+        Our social and economic priorities shift dramatically as we age,
+        leading to changes in motivation and decision making. To examine
+        these changes and understand their implications for health and
+        wellbeing in older adults, we initially received a pilot grant from
+        the {" "}
+        <a href="https://www.decisionneuroaging.network/" target="_blank" rel="noopener noreferrer">
+          <strong>Scientific Research Network on Decision Neuroscience &amp; Aging</strong>
+        </a>.
+      </p>
+
+      <p>
+        This line of research has two long-term goals. First, we seek to
+        develop a better understanding of how changes in responses to social
+        and nonsocial reward are associated with risk factors for developing
+        dementia, particularly apathy, depression, and social withdrawal.
+        Second, we seek to develop a better understanding of the
+        socioemotional and cognitive factors that increase risk for
+        maladaptive decisions, including poor investment strategies and
+        financial exploitation.
+      </p>
+
+      <p>
+        Our current work is supported by the {" "}
+        <a href="https://reporter.nih.gov/project-details/10213369" target="_blank" rel="noopener noreferrer">
+          <strong>National Institute on Aging</strong>
+        </a>.
+      </p>
+    </div>
+
+    <!-- IMAGE ON RIGHT -->
+    <div class="lifespan-image">
+      <img
+        src={`${basePath}images/homepage-3.jpg`}
+        alt="Social and economic decision making across the lifespan"
+      />
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PSYCHOPATHOLOGY AND SUBSTANCE USE -->
+<section class="container section">
+  <div class="psychopathology-layout">
+
+    <!-- IMAGE ON LEFT -->
+    <div class="psychopathology-image">
+      <img
+        src={`${basePath}images/homepage-4.jpg`}
+        alt="Reward processing and psychopathology research"
+      />
+    </div>
+
+    <!-- TEXT ON RIGHT -->
+    <div class="psychopathology-text">
+      <h2>3.) Linking Aberrant Reward Responses to Psychopathology and Substance Use</h2>
+
+      <p>
+        Another major focus of our research has been to understand whether
+        and how our work with healthy young adults can be applied to
+        understanding psychopathology and substance use disorders
+        characterized by aberrant responses to reward. This line of work
+        is currently supported by a grant from{" "}
+        <a
+          href="https://reporter.nih.gov/project-details/9746000"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <strong>National Institute on Drug Abuse</strong>
+        </a>.
+      </p>
+
+      <p>
+        The major goals of our research are to understand mechanistic links
+        between incentives and behavior and to translate that knowledge
+        into clinical interventions and improved public policies.
+      </p>
+    </div>
+
+  </div>
+</section>
 
 </MainLayout>
 
@@ -113,6 +231,7 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     color: white;
   }
 
+
   /* RESEARCH CONTENT */
 
   .research-content {
@@ -121,25 +240,139 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     gap: 1rem;
   }
 
-  .research-text {
-    flex: 1;
+  .research-text,
+  .research-image {
+    flex: 0 0 calc(50% - 1rem);
     min-width: 0;
   }
 
   .research-image {
-    flex: 1;
-    min-width: 0;
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
   }
 
   .research-image img {
     display: block;
-    width: 60%;
+    width: 90%;
     height: auto;
     object-fit: cover;
     border-radius: 8px;
   }
+
+
+  /* DIVIDERS BETWEEN RESEARCH SECTIONS */
+
+  .section {
+    border-bottom: 1px solid #d9d9d9;
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .last-section {
+    border-bottom: none;
+  }
+
+
+  /* BRAIN CONNECTIVITY SECTION */
+
+  .brain-connectivity-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 3rem;
+    width: 100%;
+  }
+
+  .brain-connectivity-image {
+    flex: 0 0 calc(50% - 1rem);
+    min-width: 0;
+  }
+
+  .brain-connectivity-image img {
+    display: block;
+    width: 85%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .brain-connectivity-text {
+    flex: 0 0 calc(50% - 1rem);
+    min-width: 0;
+  }
+
+  .brain-connectivity-text h2 {
+    margin-top: 0;
+  }
+
+
+  /* LIFESPAN DECISION MAKING SECTION */
+
+  .lifespan-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .lifespan-text,
+  .lifespan-image {
+    flex: 0 0 calc(50% - 1rem);
+    min-width: 0;
+  }
+
+  .lifespan-image {
+    display: flex;
+    justify-content: center;
+  }
+
+  .lifespan-image img {
+    display: block;
+    width: 150%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .lifespan-text h2 {
+    margin-top: 0;
+  }
+
+
+  /* PSYCHOPATHOLOGY AND SUBSTANCE USE SECTION */
+
+  .psychopathology-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  .psychopathology-image,
+  .psychopathology-text {
+    flex: 0 0 calc(50% - 1rem);
+    min-width: 0;
+  }
+
+  .psychopathology-image {
+    display: flex;
+    justify-content: center;
+  }
+
+  .psychopathology-image img {
+    display: block;
+    width: 85%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .psychopathology-text h2 {
+    margin-top: 0;
+  }
+
 
   /* EXPLORE THE LAB */
 
@@ -155,9 +388,11 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
     border-radius: 5px;
   }
 
+
   /* MOBILE LAYOUT */
 
   @media (max-width: 768px) {
+
     .hero-intro {
       padding: 0 1rem;
     }
@@ -174,8 +409,40 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       width: 100%;
     }
 
+    .brain-connectivity-layout {
+      flex-direction: column;
+    }
+
+    .lifespan-layout {
+      flex-direction: column;
+    }
+
+    .lifespan-image {
+      width: 100%;
+      flex: 1 1 100%;
+    }
+
+    .lifespan-image img {
+      width: 100%;
+    }
+
+    .psychopathology-layout {
+      flex-direction: column;
+    }
+
+    .psychopathology-image,
+    .psychopathology-text {
+      flex: 1 1 100%;
+      width: 100%;
+    }
+
+    .psychopathology-image img {
+      width: 100%;
+    }
+
     .home-links {
       flex-direction: column;
     }
   }
+
 </style>
