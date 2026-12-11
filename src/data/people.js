@@ -10,7 +10,7 @@ const people = [
       ""
     ],
     outsideLab: "",
-    email: "david.v.smith@temple.edu",
+    email: "david.v.smith [at] temple.edu",
     linkedin: "https://www.linkedin.com/"
   },
   {
@@ -24,7 +24,7 @@ const people = [
       "Computational modeling"
     ],
     outsideLab: "Outside of the lab, Avi enjoys learning new skills and drawing.",
-    email: "abraham.dachs@temple.edu",
+    email: "abraham.dachs [at] temple.edu",
     linkedin: ""
   },
   {
@@ -38,7 +38,7 @@ const people = [
       "Reward processing"
     ],
     outsideLab: "Outside of the lab, Ryan enjoys traveling, reading fantasy novels, and is a frequent moviegoer.",
-    email: "ryan.gephart@temple.edu",
+    email: "ryan.gephart [at] temple.edu",
     linkedin: "https://www.linkedin.com/in/ryan-gephart-215690383/"
   },
   {
@@ -52,7 +52,7 @@ const people = [
       ""
     ],
     outsideLab: "Outside of the lab, Jacob enjoys martial arts and tabletop games.",
-    email: "jacob.stanley001@temple.edu",
+    email: "jacob.stanley001 [at] temple.edu",
     linkedin: ""
   },
   {
@@ -66,7 +66,7 @@ const people = [
       ""
     ],
     outsideLab: "",
-    email: "derrick.dwamena@temple.edu",
+    email: "derrick.dwamena [at] temple.edu",
     linkedin: ""
   },
   {
@@ -80,7 +80,7 @@ const people = [
       ""
     ],
     outsideLab: "",
-    email: "shenghan.wang@temple.edu",
+    email: "shenghan.wang [at] temple.edu",
     linkedin: ""
   },
   {
@@ -94,7 +94,7 @@ const people = [
       ""
     ],
     outsideLab: "",
-    email: "rebecca.reyes@temple.edu",
+    email: "rebecca.reyes [at] temple.edu",
     linkedin: ""
   },
   {
@@ -108,7 +108,7 @@ const people = [
       "Psychosocial vulnerabilities"
     ],
     outsideLab: "Outside of the lab, Katie enjoys reading, coaching volleyball, and trying new coffee shops.",
-    email: "katherine.rodman001@temple.edu",
+    email: "katherine.rodman0001 [at] temple.edu",
     linkedin: "http://www.linkedin.com/in/katie-rodman-33bab13aa"
   },
   {
@@ -122,7 +122,7 @@ const people = [
       ""
     ],
     outsideLab: "",
-    email: "riccardo.ferrero@temple.edu",
+    email: "riccardo.ferrero [at] temple.edu",
     linkedin: ""
   },
   {
@@ -133,7 +133,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "puja.saha@temple.edu",
+    email: "puja.saha [at] temple.edu",
     linkedin: ""
   },
   {
@@ -144,7 +144,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "arunachalam.lakshmanan@temple.edu",
+    email: "arunachalam.lakshmanan [at] temple.edu",
     linkedin: ""
   },
   {
@@ -155,7 +155,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "dilver.singh@temple.edu",
+    email: "dilver.singh [at] temple.edu",
     linkedin: ""
   },
   {
@@ -166,7 +166,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "labib.sheikh@temple.edu",
+    email: "labib.sheikh [at] temple.edu",
     linkedin: ""
   },
   {
@@ -177,7 +177,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "pari.patel0008@temple.edu",
+    email: "pari.patel0008 [at] temple.edu",
     linkedin: ""
   },
   {
@@ -188,7 +188,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "annabelle.wood@temple.edu",
+    email: "annabelle.wood [at] temple.edu",
     linkedin: ""
   },
   {
@@ -199,7 +199,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "kaelyn.carr0002@temple.edu",
+    email: "kaelyn.carr0002 [at] temple.edu",
     linkedin: ""
   },
   {
@@ -210,7 +210,7 @@ const people = [
     bio: "",
     interests: [],
     outsideLab: "",
-    email: "kayla.kiss@temple.edu",
+    email: "kayla.kiss [at] temple.edu",
     linkedin: ""
   }
 ];

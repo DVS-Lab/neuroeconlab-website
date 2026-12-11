@@ -47,7 +47,22 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
   <nav>
     <ul class="nav-links">
       <li><a href={basePath}>Home</a></li>
-      <li><a href={`${basePath}research/`}>Research</a></li>
+      <li class="dropdown">
+        <a href={`${basePath}resources/`}>
+          Resources <span class="dropdown-arrow"></span>
+        </a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href={`${basePath}resources/fmri/`}>What is fMRI?</a>
+          </li>
+          <li>
+            <a href={`${basePath}resources/tcs/`}>What is TCS?</a>
+          </li>
+          <li>
+            <a href={`${basePath}resources/behavioral/`}>What is Behavioral Modeling?</a>
+          </li>
+        </ul>
+      </li>
       <li><a href={`${basePath}publications/`}>Publications</a></li>
       <li class="dropdown">
         <a href={`${basePath}people/`}>
@@ -58,11 +73,32 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
             <a href={`${basePath}people/`}>Current Members</a>
           </li>
           <li>
-            <a href={`${basePath}people/lab-alum/`}>Lab Alumni</a>
+            <a href={`${basePath}people/lab-alumni/`}>Lab Alumni</a>
+          </li>
+          <li>
+            <a href={`${basePath}people/collaborators/`}>Collaborators</a>
           </li>
         </ul>
       </li>
-      <li><a href={`${basePath}join-us/`}>Join Us</a></li>
+      <li class="dropdown">
+        <a href={`${basePath}join-us/`}>
+          Join Us <span class="dropdown-arrow"></span>
+        </a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href={`${basePath}join-us/postdoc/`}>Post Doctoral Scholars</a>
+          </li>
+          <li>
+            <a href={`${basePath}join-us/graduate/`}>Graduate Students</a>
+          </li>
+          <li>
+            <a href={`${basePath}join-us/undergraduate/`}>Undergraduate Students</a>
+          </li>
+          <li>
+            <a href={`${basePath}join-us/volunteer/`}>Volunteers</a>
+          </li>
+        </ul>
+      </li>
       <li><a href={`${basePath}participate/`}>Participate</a></li>
       <li><a href={`${basePath}news/`}>News</a></li>
     </ul>

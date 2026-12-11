@@ -1,0 +1,147 @@
+
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout title="Prospective Undergraduate Students | Neuroeconomics Lab">
+
+  <section class="container undergraduate-page">
+
+    <h1>Prospective Undergraduate Students</h1>
+
+    <div class="undergraduate-content">
+
+      <p>
+        Our lab is highly supportive of providing undergraduate research
+        experience. Some of our prior undergraduates have presented their
+        work at regional and national conferences. Although previous
+        research experience is not required, we are generally looking for
+        undergraduates who meet the following description:
+      </p>
+
+      <ul class="applicant-qualifications">
+        <li>
+          Ambitious, dependable, self-motivated, and eager to learn independently
+        </li>
+        <li>
+          Excellent communication and interpersonal skills
+        </li>
+        <li>
+          Ability to work in the lab for at least 10 hours/week for at least
+          two semesters
+        </li>
+        <li>
+          High GPA (minimum 3.5) in psychology, neuroscience, economics,
+          and/or computer science
+        </li>
+        <li>
+          Experience working with computers (computer programming is a plus,
+          but not required)
+        </li>
+      </ul>
+
+      <p>
+        If this sounds like you, please complete our {" "}
+        <a
+          href="https://forms.gle/Nn1KtrLF5YxYJYbP6"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          online application
+        </a>.
+        But, even if it doesn't sound like you and you want to learn more,
+        please indicate that on your application and we'll see what we can
+        do to work with you and help you learn more about research.
+        We will keep your application on file and reach out to you when
+        there's an opening.
+      </p>
+
+      <div class="application-container">
+        <a
+          class="application-button"
+          href="https://forms.gle/Nn1KtrLF5YxYJYbP6"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Complete the Undergraduate Application
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+</MainLayout>
+
+<style>
+  .undergraduate-page {
+    max-width: 1000px;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  .undergraduate-page h1 {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: #9D2235;
+  }
+
+  .undergraduate-content {
+    max-width: 850px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .applicant-qualifications {
+    padding-left: 2rem;
+    margin: 1.5rem 0;
+  }
+
+  .applicant-qualifications li {
+    padding-left: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .undergraduate-content a:not(.application-button) {
+    color: #9D2235;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .application-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  .application-button {
+    display: inline-block;
+    padding: 1rem 1.75rem;
+    background: #9D2235;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease;
+  }
+
+  .application-button:hover {
+    background: #7d192a;
+  }
+
+  @media (max-width: 768px) {
+    .undergraduate-page {
+      padding-top: 2rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .undergraduate-page h1 {
+      font-size: 2rem;
+    }
+
+    .application-button {
+      width: 100%;
+    }
+  }
+</style>

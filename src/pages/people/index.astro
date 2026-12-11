@@ -90,7 +90,7 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
 
       <!-- Contact information should be inside profile-content -->
       <div class="profile-contact">
-        <a id="profile-email">Email</a>
+        <span id="profile-email"></span>
         <a id="profile-linkedin">LinkedIn</a>
       </div>
     </div>
@@ -482,11 +482,11 @@ memberCards.forEach((card) => {
       profileOutside.textContent = card.dataset.outside || "";
     }
 
-    // Email address
+    // Email address (plain text, not clickable)
     if (profileEmail) {
       const email = card.dataset.email || "";
-      profileEmail.href = email ? `mailto:${email}` : "";
       profileEmail.textContent = email;
+      profileEmail.removeAttribute("href");
       profileEmail.hidden = !email;
     }
 
