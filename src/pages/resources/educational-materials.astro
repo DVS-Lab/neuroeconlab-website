@@ -1,0 +1,63 @@
+
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import materials from "../../data/educational-materials.js";
+import "../../styles/educational-materials.css";
+---
+
+<MainLayout title="Educational Materials | Neuroeconomics Lab">
+
+  <main class="educational-materials-page">
+
+    <header class="page-header">
+      <h1>Educational Materials</h1>
+    </header>
+
+    {materials.map((category) => (
+      <section class="material-category">
+
+        <div class="category-banner">
+          <img
+            src={`${import.meta.env.BASE_URL}${category.icon}`}
+            alt=""
+            class="category-icon"
+          />
+          <h2>{category.name}</h2>
+        </div>
+
+        <div class="materials-list">
+          {category.materials.map((material) => (
+            <article class="material-item">
+
+              <h3>
+                {material.url ? (
+                  <a href={material.url} target="_blank" rel="noopener noreferrer">
+                    {material.title}
+                  </a>
+                ) : (
+                  material.title
+                )}
+              </h3>
+
+              {material.description && (
+                <p class="material-description">
+                  {material.description}
+                </p>
+              )}
+
+              {material.details && (
+                <p class="material-details">
+                  {material.details}
+                </p>
+              )}
+
+            </article>
+          ))}
+        </div>
+
+      </section>
+    ))}
+
+  </main>
+
+</MainLayout>

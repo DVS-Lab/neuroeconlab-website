@@ -26,7 +26,7 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
       rel="stylesheet"
     />
 
-    <link rel="icon" type="image/png" href={`${basePath}public/images/favicon.png`} />
+    <link rel="icon" type="image/png" href={`${basePath}public/images/neuroeconomics-icon.png`} />
 
   <title>{title}</title>
 </head>
@@ -53,15 +53,12 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
         </a>
         <ul class="dropdown-menu">
           <li>
-            <a href={`${basePath}resources/fmri/`}>What is fMRI?</a>
+            <a href={`${basePath}resources/open-data/`}>Open Datasets</a>
           </li>
           <li>
-            <a href={`${basePath}resources/tcs/`}>What is TCS?</a>
+            <a href={`${basePath}resources/educational-materials/`}>Educational Materials</a>
           </li>
-          <li>
-            <a href={`${basePath}resources/behavioral/`}>What is Behavioral Modeling?</a>
-          </li>
-        </ul>
+          </ul>
       </li>
       <li><a href={`${basePath}publications/`}>Publications</a></li>
       <li class="dropdown">
@@ -99,7 +96,22 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
           </li>
         </ul>
       </li>
-      <li><a href={`${basePath}participate/`}>Participate</a></li>
+      <li class="dropdown">
+        <a href={`${basePath}participate/`}>
+          Participate <span class="dropdown-arrow"></span>
+        </a>
+        <ul class="dropdown-menu">
+          <li>
+            <a href={`${basePath}participate/fmri/`}>What is fMRI?</a>
+          </li>
+          <li>
+            <a href={`${basePath}participate/tcs/`}>What is TCS?</a>
+          </li>
+          <li>
+            <a href={`${basePath}participate/behavioral/`}>What is Behavioral Modeling?</a>
+          </li>
+        </ul>
+      </li>
       <li><a href={`${basePath}news/`}>News</a></li>
     </ul>
   </nav>
